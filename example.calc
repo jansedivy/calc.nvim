@@ -1,0 +1,138 @@
+# comments start with '#' and run to end of line
+
+# --- basic arithmetic ---
+1 + 2
+10 - 4
+3 * 7
+20 / 8
+17 % 5
+2 ^ 10
+-3 + +5
+(1 + 2) * (3 + 4)
+
+# --- variables ---
+a = 1
+b = a * 2
+c = sqrt(a*a + b*b)
+d = (a + b) * c
+
+# variables can be reassigned; later lines see the new value
+x = 10
+x = x + 5
+y = x * 2
+
+# undefined names silently skip — no error annotation
+z = unknownVar + 1
+unknownVar
+
+# --- constants ---
+pi
+e
+tau
+area = pi * 5^2
+circumference = 2 * pi * 5
+
+# --- functions (require scalar arguments) ---
+sqrt(16)
+cbrt(27)
+abs(-7.5)
+floor(3.9)
+ceil(3.1)
+round(3.5)
+min(3, 7, 1, 9)
+max(3, 7, 1, 9)
+pow(2, 8)
+exp(1)
+ln(e)
+log(1000)
+log2(1024)
+sin(pi / 2)
+cos(0)
+tan(pi / 4)
+asin(1)
+acos(0)
+atan(1)
+sinh(1)
+cosh(1)
+tanh(1)
+
+# --- units: length ---
+100 cm
+100 cm in m
+1 mile in km
+5 ft + 3 inch
+1 km / 50 m
+
+# --- units: mass ---
+500 g in kg
+2 lb in g
+1 t in kg
+
+# --- units: time ---
+90 minutes in hours
+1 day in seconds
+2 hours + 30 minutes
+
+# --- units: temperature (affine — only convert, no arithmetic) ---
+10 f in c
+100 c in f
+0 c in k
+72 fahrenheit in celsius
+
+# --- units: currency (rates fetched from open.er-api.com) ---
+100 usd
+100 usd in eur
+1000 czk in usd
+10 usd in euro * 40
+50 eur + 20 usd in eur
+
+# --- bare unit means "1 of that unit" ---
+km in m
+1 inch in cm in mm   # chained conversion: 1 inch → cm → mm
+
+# --- unit suffix on parenthesised expressions ---
+(2 + 3) km in m
+((1 + 1) * 5) minutes in seconds
+
+# --- mixing variables and units ---
+distance = 5 km
+time = 30 minutes
+distance in m
+# km / min → scalar... only if same category (it's not, so: skip)
+distance / time
+trip = distance * 4   # scalar * km → km
+trip in mi
+
+budget = 1000 usd
+budget in czk
+budget / 4
+
+# --- conversions chained with arithmetic ---
+1000 usd in eur / 12
+(1000 usd in eur) + 50 eur
+
+# --- datetime ---
+# now() and today() take no args; date/datetime/time take a string literal.
+# Formatting drops the year/date when it's the current year/today.
+now()
+today()
+date("2026-12-25")
+datetime("2026-12-25 14:30")
+datetime("2026-12-25 14:30:45")
+time("09:00")
+
+# datetime ± duration → datetime
+now() - 1 hour
+today() + 7 days
+now() + 90 minutes
+date("2026-12-25") - 2 weeks
+
+# datetime − datetime → duration, shown as `Xd Yh Zm Ws`
+now() - today()
+date("2026-12-25") - now()
+
+# stored in variables like any other quantity
+launch = date("2027-01-15")
+launch - today()
+deadline = today() + 14 days
+deadline
